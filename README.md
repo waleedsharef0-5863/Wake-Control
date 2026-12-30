@@ -46,7 +46,7 @@ sequenceDiagram
         Home->>PC: Send Wake-on-LAN packet
         PC-->>User: Starts up
     else Rejected or timed out
-        Home-->>Home: End request; do not wake PC
+        Home->>Home: Stop request without waking PC
     end
 ```
 
