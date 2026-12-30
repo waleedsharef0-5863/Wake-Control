@@ -97,7 +97,7 @@ The website is the visual setup guide. This GitHub repository is the **source of
 | [Wake Approval](shortcuts/Wake%20Approval.shortcut) | Presents the approval prompt and returns the user's decision to the home device. |
 | [Wake Executor](shortcuts/Wake%20Executor.shortcut) | On an approved request, uses WebSSH and the configured MAC address, broadcast address, and port to send the Wake-on-LAN packet. |
 
-**Shortcut bundle version:** 1.0.0  
+**Shortcut bundle version:** 0.1  
 **Last updated:** 2026-12-30
 
 The version above identifies this repository's published bundle baseline; it is documentation metadata and is not embedded inside or used to alter the original shortcut files. For the full step-by-step action outline, trigger behavior, and troubleshooting, see [SHORTCUTS.md](SHORTCUTS.md).
