@@ -2,7 +2,7 @@
 
 This document explains the behavior of the three original Apple Shortcuts in this repository. It is a readable workflow description, not reconstructed shortcut source. The downloadable `.shortcut` files remain the original signed files.
 
-**Bundle version:** 1.0.0  
+**Bundle version:** 0.1  
 **Last updated:** 2026-12-30  
 **Canonical source:** this repository's [shortcuts folder](shortcuts/). The website is the visual setup guide.
 
