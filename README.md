@@ -3,7 +3,7 @@
 <p align="center">
   <strong>Wake your PC remotely—with an approval step you control.</strong>
   <br />
-  An AI agent can request a wake-up. Your Apple Shortcuts workflow asks for your approval, then sends a Wake-on-LAN packet to your PC.
+  An AI agent sends a wake request through an email service such as Gmail. Your Apple Shortcuts workflow asks for your approval, then sends a Wake-on-LAN packet to your PC.
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
 
 ## What it does
 
-WAKE CONTROL connects an AI-generated wake request to a computer that is powered off or sleeping. The PC must support Wake-on-LAN and be configured to accept a magic packet while shut down.
+WAKE CONTROL connects an AI-generated wake request to a computer that is powered off or sleeping. The AI agent uses an email service, such as Gmail, to send a message containing the wake trigger. A notification reaches the Apple device at home, where a Shortcut starts the approval flow.
 
 The AI requests a wake-up; it does not directly control the PC. A person approves the request on a second Apple device before the home device sends the packet.
 
@@ -30,19 +30,21 @@ The AI requests a wake-up; it does not directly control the PC. A person approve
 
 ```mermaid
 sequenceDiagram
-    participant AI as AI app
+    participant AI as AI agent
+    participant Mail as Email service (e.g. Gmail)
     participant Home as Apple device at home
     participant User as Your approval device
     participant PC as Your PC
 
-    AI->>Home: Send a Wake message alert
+    AI->>Mail: Send email with the Wake trigger
+    Mail-->>Home: Deliver notification
     Home->>User: Ask for approval
     User-->>Home: Approve or reject
     alt Approved
         Home->>PC: Send Wake-on-LAN packet
         PC-->>User: Starts up
     else Rejected
-        Home-->>AI: Stop the wake request
+        Home-->>Home: End the wake request
     end
 ```
 
@@ -52,7 +54,7 @@ sequenceDiagram
 - Apple Shortcuts on both devices.
 - A PC with Wake-on-LAN enabled in firmware and network-adapter settings.
 - WebSSH on the home device to send the Wake-on-LAN packet.
-- An AI app that can send a message alert containing the wake trigger. Gmail is the recommended option in the current setup guide.
+- An AI app or agent that can send an email containing the wake trigger. Gmail is the recommended email service in the current setup guide.
 - The PC and home device must be reachable on the same local network for Wake-on-LAN.
 
 Check the [website](https://wake-control.vercel.app/) for the current setup instructions and supported OS versions.
@@ -73,7 +75,7 @@ The archive is a container for the shortcut files; it is not itself an Apple Sho
 - Every wake request requires an explicit approval on the second device.
 - The home device sends only a Wake-on-LAN packet after approval.
 - Wake-on-LAN must be enabled on the PC and is subject to the PC’s hardware, firmware, and network support.
-- Keep your phone numbers, MAC address, network details, and personal automation values private. Do not commit personalized shortcut exports.
+- Keep your email address, phone numbers, MAC address, network details, and personal automation values private. Do not commit personalized shortcut exports.
 
 ## For developers
 
