@@ -1,27 +1,86 @@
-# Wake-Control
+# WAKE CONTROL
 
-An open-source project that enables AI agents to request Wake-on-LAN activation of a user's PC, with explicit human approval before execution.
+<p align="center">
+  <strong>Wake your PC remotely—with an approval step you control.</strong>
+  <br />
+  An AI agent can request a wake-up. Your Apple Shortcuts workflow asks for your approval, then sends a Wake-on-LAN packet to your PC.
+</p>
 
-## How It Works
+<p align="center">
+  <a href="https://wake-control.vercel.app/"><strong>Project website</strong></a>
+  ·
+  <a href="https://github.com/waleedsharef0-5863/Wake-Control/blob/main/shortcuts.rar"><strong>Get the shortcut bundle</strong></a>
+</p>
 
-1. AI Agent sends a wake request.
-2. The user receives an approval request.
-3. The user accepts or rejects the request.
-4. If approved, the system sends a Wake-on-LAN packet to the PC.
+<p align="center">
+  <img alt="License: GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-blue.svg" />
+  <img alt="Platform: Apple Shortcuts" src="https://img.shields.io/badge/Platform-Apple%20Shortcuts-111111.svg" />
+  <img alt="Network: Wake-on-LAN" src="https://img.shields.io/badge/Network-Wake--on--LAN-0f9d76.svg" />
+</p>
 
-## Features
+---
 
-- AI agent-initiated PC wake requests.
-- Human approval required before PC activation.
-- Wake-on-LAN support.
-- ((Planned: Secure AI access to the activated PC, enabling remote screen viewing and mouse and keyboard control.))
+## What it does
+
+WAKE CONTROL connects an AI-generated wake request to a computer that is powered off or sleeping. The PC must support Wake-on-LAN and be configured to accept a magic packet while shut down.
+
+The AI requests a wake-up; it does not directly control the PC. A person approves the request on a second Apple device before the home device sends the packet.
+
+## Request flow
+
+```mermaid
+sequenceDiagram
+    participant AI as AI app
+    participant Home as Apple device at home
+    participant User as Your approval device
+    participant PC as Your PC
+
+    AI->>Home: Send a Wake message alert
+    Home->>User: Ask for approval
+    User-->>Home: Approve or reject
+    alt Approved
+        Home->>PC: Send Wake-on-LAN packet
+        PC-->>User: Starts up
+    else Rejected
+        Home-->>AI: Stop the wake request
+    end
+```
 
 ## Requirements
 
-- Compatible iPhone devices.
-- Apple Shortcuts.
-- A PC configured for Wake-on-LAN.
+- Two Apple devices running a supported iOS or iPadOS version. One stays on the home network; the other is with you.
+- Apple Shortcuts on both devices.
+- A PC with Wake-on-LAN enabled in firmware and network-adapter settings.
+- WebSSH on the home device to send the Wake-on-LAN packet.
+- An AI app that can send a message alert containing the wake trigger. Gmail is the recommended option in the current setup guide.
+- The PC and home device must be reachable on the same local network for Wake-on-LAN.
+
+Check the [website](https://wake-control.vercel.app/) for the current setup instructions and supported OS versions.
+
+## Install
+
+1. Download [shortcuts.rar](https://github.com/waleedsharef0-5863/Wake-Control/blob/main/shortcuts.rar) and extract it.
+2. Transfer the shortcut files to the assigned Apple devices.
+3. Open each file in Apple Shortcuts and add it.
+4. Follow the website’s setup guide to configure the highlighted fields and automations.
+5. Enable Wake-on-LAN on the PC and verify the local network values for your own setup.
+6. Test with an approval request before relying on the workflow.
+
+The archive is a container for the shortcut files; it is not itself an Apple Shortcut.
+
+## Security model
+
+- Every wake request requires an explicit approval on the second device.
+- The home device sends only a Wake-on-LAN packet after approval.
+- Wake-on-LAN must be enabled on the PC and is subject to the PC’s hardware, firmware, and network support.
+- Keep your phone numbers, MAC address, network details, and personal automation values private. Do not commit personalized shortcut exports.
+
+## For developers
+
+This public repository currently contains the shortcut bundle and project documentation. The setup website is hosted separately at [wake-control.vercel.app](https://wake-control.vercel.app/); its source code is not currently part of this repository.
+
+When improving the project, please include clear setup steps, preserve the approval-before-wake behavior, and avoid committing personal device or network configuration. Open an issue with a reproducible description before proposing a larger workflow change.
 
 ## License
 
-GNU General Public License v3.0.
+Distributed under the [GNU General Public License v3.0](LICENSE).
