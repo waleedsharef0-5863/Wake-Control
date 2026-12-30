@@ -77,6 +77,14 @@ The archive is a container for the shortcut files; it is not itself an Apple Sho
 - Wake-on-LAN must be enabled on the PC and is subject to the PC’s hardware, firmware, and network support.
 - Keep your email address, phone numbers, MAC address, network details, and personal automation values private. Do not commit personalized shortcut exports.
 
+## Developer goals
+
+These are future goals, not features available in the current release:
+
+- **Android support:** explore an Android companion workflow for wake requests and approvals, while keeping the same explicit user approval.
+- **Continue AI-assisted work after wake:** let a user-authorized AI workflow resume a task on the PC after startup through a separately secured remote-access component. Wake Control does not currently provide remote desktop control.
+- **Improve security:** strengthen request authenticity and replay protection, protect device and network configuration, and make approvals and wake events easier to audit.
+
 ## For developers
 
 This public repository currently contains the shortcut bundle and project documentation. The setup website is hosted separately at [wake-control.vercel.app](https://wake-control.vercel.app/); its source code is not currently part of this repository.
