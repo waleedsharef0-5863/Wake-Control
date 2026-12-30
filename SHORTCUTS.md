@@ -1,6 +1,6 @@
 # Shortcut reference
 
-This document describes the three original Apple Shortcuts in this repository. It is a behavior guide, not reconstructed source: the downloadable `.shortcut` files remain the original signed files.
+This document explains the behavior of the three original Apple Shortcuts in this repository. It is a readable workflow description, not reconstructed shortcut source. The downloadable `.shortcut` files remain the original signed files.
 
 **Bundle version:** 1.0.0  
 **Last updated:** 2026-12-30  
@@ -8,40 +8,42 @@ This document describes the three original Apple Shortcuts in this repository. I
 
 ## Message and approval contract
 
-1. The configured AI app sends a message that includes the literal prefix `Wake-`. Gmail is the recommended app in the current guide.
-2. There is no sender allowlist in the documented workflow: any sender whose alert matches `Wake-` may start the Relay flow.
+1. The configured AI app sends a message that includes the literal prefix `Wake-`. Gmail is the recommended notification app in the current guide.
+2. The workflow has no sender allowlist: an alert from any sender that matches `Wake-` may start a Relay request.
 3. Relay creates a random six-digit handoff code and saves it temporarily as `wake.txt`.
-4. The approval device receives a request over Apple Messages and prompts the user to approve or reject.
-5. The handoff code expires and is deleted after **30 seconds**. If there is no approval before expiry, the request ends and no Wake-on-LAN packet is sent.
-6. When the user approves in time, Executor sends the Wake-on-LAN packet to the configured PC through WebSSH. Approval is the security gate; the message prefix itself is not authenticated.
+4. The approval device receives a request through Apple Messages and prompts the user to approve or reject.
+5. The code expires and is deleted after **30 seconds**. If there is no approval before expiry, the request ends and no Wake-on-LAN packet is sent.
+6. If approved in time, Executor sends the Wake-on-LAN packet to the configured PC through WebSSH. Approval is the security gate; the message prefix itself is not authenticated.
 
-## What each shortcut does
+## Wake Request Relay — home device
 
-### Wake Request Relay — home device
+1. Waits for an alert from the configured AI notification app that contains `Wake-`.
+2. Generates a random six-digit code for the current wake request.
+3. Writes the temporary handoff value to `wake.txt`.
+4. Sends a wake approval request to the configured phone number for the second device using Apple Messages.
+5. Keeps the handoff temporary; after 30 seconds, it is deleted and a late approval cannot wake the PC.
 
-- Watches for the configured `Wake-` alert from the selected notification app.
-- Creates a random six-digit code and writes it to the temporary `wake.txt` handoff.
-- Sends a wake approval request to the phone number configured for the second device using Apple Messages.
-- The temporary handoff expires after 30 seconds.
+## Wake Approval — approval device
 
-### Wake Approval — approval device
+1. Matches the incoming request from the configured home-device phone number.
+2. Shows the user a Wake Approval prompt.
+3. If the user rejects it, returns the rejection to the home device and ends the request.
+4. If the user approves it before the handoff expires, returns the approval to the home device so the executor can continue.
 
-- Receives the request sent from the home device.
-- Shows an approval prompt with approve and reject choices.
-- Sends the decision back to the home device. A rejection ends the flow; an approval allows the executor stage to continue while the handoff is valid.
+## Wake Executor — home device
 
-### Wake Executor — home device
-
-- Matches the approval response from the configured second-device phone number.
-- Uses the configured PC MAC address, broadcast address, and Wake-on-LAN port (normally 9).
-- Calls WebSSH to send the Wake-on-LAN magic packet on the local network.
+1. Matches the approval response from the configured second-device phone number.
+2. Checks that the approval belongs to an active, unexpired wake request.
+3. Reads the configured PC MAC address, broadcast address, and Wake-on-LAN port (normally 9).
+4. Calls WebSSH to send the Wake-on-LAN magic packet on the local network.
+5. The PC starts only if its hardware, firmware, and network adapter support Wake-on-LAN from its current power state.
 
 ## Device and notification setup
 
-- **Why two devices:** the home device must remain on the local network to send the packet; the second device is with the user and gives a separate approval step. A second iPhone or iPad can fill that role. A one-device remote workflow is not documented.
+- **Why two devices:** the home device must remain on the local network to send the packet; the second device stays with the user and provides a separate approval step. A second iPhone or iPad can fill that role. A one-device remote workflow is not documented.
 - **Power and connectivity:** keep the home device powered on and connected to the home network. Plugging it into power is recommended for reliability.
-- **Focus / Do Not Disturb:** these modes may silence or hide the AI-app and Messages alerts. Allow both apps in the relevant Focus and test the automation. A silenced alert can delay a user's response until the code expires.
-- **Messages:** the shortcuts use configured phone numbers. Delivery may use iMessage or SMS according to account/device/carrier availability; SMS may incur carrier charges. The current setup guide does not specify that both devices must share an Apple Account.
+- **Focus / Do Not Disturb:** these modes may silence or hide the AI-app and Messages alerts. Allow both apps in the relevant Focus and test the automation. A silenced alert can delay a response until the handoff expires.
+- **Messages:** the shortcuts use configured phone numbers. Delivery may use iMessage or SMS according to account, device, and carrier availability; SMS may incur carrier charges. The current setup guide does not specify that both devices must share an Apple Account.
 - **OS:** the current website targets iOS 27 and iPadOS 27. Check its Requirements page before installation because the supported target may change.
 
 ## WebSSH
